@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+// Định nghĩa package để dễ quản lý
+package inventory;
+
+// Cấu hình cho Android sinh code Java/Kotlin
+option java_package = "com.example.grpcdemo";
+option java_multiple_files = true;
+
+// 1. Định nghĩa cấu trúc 1 sản phẩm (nhỏ gọn, không lãng phí)
+message Product {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  float price = 4;
+  int32 stock = 5;
+}
+
+// 2. Định nghĩa danh sách trả về (chứa mảng sản phẩm)
+message ProductList {
+  repeated Product products = 1;
+}
+
+// 3. Message dùng để gửi tham số (số lượng bản ghi) lên server
+message ProductRequest {
+  int32 count = 1;
+}
+
+// 4. Định nghĩa Service (tương đương với các Endpoint API)
+service InventoryService {
+  // Lấy danh sách sản phẩm qua gRPC
+  rpc GetProducts (ProductRequest) returns (ProductList);
+  
+  rpc GetProductsStream (ProductRequest) returns (stream Product);
+}

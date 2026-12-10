@@ -1,0 +1,19 @@
+# --- Node.js Backend ---
+node_modules/
+npm-debug.log*
+.env
+
+# --- Android / Kotlin ---
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.aab
